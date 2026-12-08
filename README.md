@@ -15,10 +15,10 @@ brew update
 brew upgrade --cask --greedy-auto-updates soaringlabs/tap/sniptick
 ```
 
-To remove the app, quit SnipTick and run:
+To remove only SnipTick, quit the app and run:
 
 ```sh
-brew uninstall --cask soaringlabs/tap/sniptick
+HOMEBREW_NO_AUTOREMOVE=1 brew uninstall --cask soaringlabs/tap/sniptick
 ```
 
 ## Update the cask after a release
