@@ -1,0 +1,33 @@
+name: Sync SnipTick cask
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+concurrency: sync-sniptick
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify release and sync cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(python3 scripts/sync-sniptick.py)
+          ruby -c Casks/sniptick.rb
+          if git diff --quiet -- Casks/sniptick.rb; then
+            echo "SnipTick $tag is up to date"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update SnipTick to $tag" -- Casks/sniptick.rb
+          git push origin HEAD:main

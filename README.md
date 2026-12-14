@@ -23,14 +23,10 @@ HOMEBREW_NO_AUTOREMOVE=1 brew uninstall --cask soaringlabs/tap/sniptick
 
 ## Update the cask after a release
 
-1. Publish the signed, notarized Universal DMG to [SnipTick Releases](https://github.com/SoaringLabs/SnipTick/releases). Keep the filename in the form `SnipTick-v<version>-macos-universal.dmg`.
-2. From the tap checkout, run the following command with the new release tag. It prints the published digest for the matching DMG.
+[Sync SnipTick cask](https://github.com/SoaringLabs/homebrew-tap/actions/workflows/sync-sniptick.yml) checks the latest stable release hourly. To sync immediately after publication, run:
 
-   ```sh
-   tag=v0.3.1
-   gh release view "$tag" --repo SoaringLabs/SnipTick --json assets \
-     --jq ".assets[] | select(.name == \"SnipTick-${tag}-macos-universal.dmg\") | .digest"
-   ```
+```sh
+gh workflow run sync-sniptick.yml --repo SoaringLabs/homebrew-tap
+```
 
-3. Update the `version` (without the leading `v`) and `sha256` (without the leading `sha256:`) in [Casks/sniptick.rb](Casks/sniptick.rb). Check the release's supported macOS versions and update the cask requirement and install instructions if they change.
-4. Run `brew fetch --cask --force soaringlabs/tap/sniptick` with the tap checkout at the updated commit to verify that Homebrew can download and checksum the DMG, then publish the cask update.
+The workflow checks the published Universal DMG against its GitHub SHA-256 before committing the version and checksum. A downgrade or a changed checksum for the same version requires manual review. Review macOS requirements separately when support changes.
