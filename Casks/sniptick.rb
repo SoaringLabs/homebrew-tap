@@ -1,6 +1,6 @@
 cask "sniptick" do
-  version "0.5.1"
-  sha256 "3bcaf42554111eb63120d6b813c3b6f88d3229c0fb4d84c03166eb8537ed0710"
+  version "0.5.2"
+  sha256 "9160842b24b1e2c6b950542b5af0ce8bcf43bb4f41f39502f2a1f3d16069075f"
 
   url "https://github.com/SoaringLabs/SnipTick/releases/download/v#{version}/SnipTick-v#{version}-macos-universal.dmg"
   name "SnipTick"
