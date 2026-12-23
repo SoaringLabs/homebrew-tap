@@ -1,8 +1,11 @@
 cask "sniptick" do
-  version "0.6.0"
-  sha256 "db3c693bc43a0234345889e315368bf0f0c76e7dd80ce8ebab919114b3a47ceb"
+  arch arm: "arm64", intel: "amd64"
 
-  url "https://github.com/SoaringLabs/SnipTick/releases/download/v#{version}/SnipTick-v#{version}-macos-universal.dmg"
+  version "0.6.1"
+  sha256 arm:   "cbebdc009f7df86a866850d2d5e2c11205bdc22a159abaea23dc515973000c00",
+         intel: "e343bbede0a39d20ac5d3ef7d0fa4973cd22f51c3e6321aefaca3abaaad9810a"
+
+  url "https://github.com/SoaringLabs/SnipTick/releases/download/v#{version}/SnipTick-v#{version}-macos-#{arch}.dmg"
   name "SnipTick"
   desc "Menu bar tool for region and window screenshots"
   homepage "https://sniptick.soaring-labs.com/"
