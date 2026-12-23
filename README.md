@@ -6,7 +6,7 @@
 brew install --cask soaringlabs/tap/sniptick
 ```
 
-SnipTick runs on Apple silicon and Intel Macs. Version 0.3.1 requires macOS 14.2 or newer. Open SnipTick from Applications and grant Screen Recording access when prompted.
+SnipTick runs on Apple silicon and Intel Macs. The cask requires macOS Sonoma or newer. Open SnipTick from Applications and grant Screen Recording access when prompted.
 
 SnipTick can install updates from within the app. To update it through Homebrew, run:
 
@@ -29,4 +29,4 @@ HOMEBREW_NO_AUTOREMOVE=1 brew uninstall --cask soaringlabs/tap/sniptick
 gh workflow run sync-sniptick.yml --repo SoaringLabs/homebrew-tap
 ```
 
-The workflow checks the published Universal DMG against its GitHub SHA-256 before committing the version and checksum. A downgrade or a changed checksum for the same version requires manual review. Review macOS requirements separately when support changes.
+The workflow checks both arm64 and amd64 DMGs against their GitHub SHA-256 values starting with v0.6.1 (Universal through v0.6.0) before committing the version and checksum. A downgrade or a changed checksum for the same version requires manual review. Review macOS requirements separately when support changes.
