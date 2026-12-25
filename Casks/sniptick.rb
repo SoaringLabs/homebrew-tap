@@ -1,9 +1,9 @@
 cask "sniptick" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.6.1"
-  sha256 arm:   "cbebdc009f7df86a866850d2d5e2c11205bdc22a159abaea23dc515973000c00",
-         intel: "e343bbede0a39d20ac5d3ef7d0fa4973cd22f51c3e6321aefaca3abaaad9810a"
+  version "0.6.2"
+  sha256 arm:   "277a4d9c3ca7a5b472294ac4de6ee7403385269f39ceee6825147f6f02379f17",
+         intel: "9a4a382e6dd301d5fd12e21a3c644525edef6071db1928c9e21b0774b40ac834"
 
   url "https://github.com/SoaringLabs/SnipTick/releases/download/v#{version}/SnipTick-v#{version}-macos-#{arch}.dmg"
   name "SnipTick"
